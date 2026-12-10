@@ -103,7 +103,7 @@ Verifies decimal digit conversion, multiplexing, and seven-segment output patter
 Verifies the button inputs, FSM, change calculation, and LED outputs working together.
 
 [![Integration Testbench](Screenshots/integration_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154851.png)
-![Integration Testbench](Screenshots/integration_test.png)()
+[![Integration Testbench](Screenshots/integration_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154903.png)]
 
 ## FPGA Demonstration
 

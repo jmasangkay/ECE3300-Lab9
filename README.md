@@ -80,7 +80,8 @@ Self-checking testbenches were created to verify the functionality of each modul
 
 Verifies coin accumulation, dispensing, change calculation, and item collection.
 
-![FSM Testbench](Screenshots/FSM_test.png)
+[![FSM Testbench](Screenshots/FSM_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153322.png)
+
 
 ### Button Pulse Testbench
 

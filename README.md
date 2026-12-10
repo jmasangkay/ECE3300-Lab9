@@ -89,6 +89,7 @@ Verifies coin accumulation, dispensing, change calculation, and item collection.
 Verifies button debouncing and single-pulse generation.
 
 [![Button Testbench](Screenshots/button_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153731.png)
+[![Button Testbench](Screenshots/button_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153743.png)
 
 ### Seven-Segment Display Testbench
 

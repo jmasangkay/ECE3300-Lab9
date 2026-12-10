@@ -1,129 +1,128 @@
-# ECE 3300 - Lab 9: Vending Machine
 
-## Objective
+# ECE 3300 - Lab 10: Morse Decoder
 
-The purpose of this lab is to design and implement a vending machine controller using a Finite State Machine (FSM) in Verilog on the Nexys A7-100T FPGA.
+## Overview
 
-The vending machine accepts nickels, dimes, and quarters. Each item costs 25 cents. Once enough money is inserted, the machine dispenses the item and returns the appropriate change. After the item is taken, the machine resets and accepts coins for another transaction.
+The purpose of this lab is to design and implement a Morse code decoder using Verilog and the Nexys A7-100T FPGA board. The decoder identifies dots, dashes, letter gaps, and word gaps based on the duration of an input signal.
 
-## Software and Hardware
+## Part 1 - Morse Decoder
+
+The Morse decoder uses a timer and counter to measure how long the input signal is pressed or released. Each unit of time represents 50 ms.
+
+### Output Signals
+
+| Signal | Description |
+|---|---|
+| dot | Detects a short press |
+| dash | Detects a long press |
+| lg | Detects a letter gap |
+| wg | Detects a word gap |
+
+### Block Diagram
+
+![Morse Decoder Block Diagram](Diagrams/lab10-block-diagram.png)
+
+### Simulation Results
+
+**Testbench: morse_decoder_tb.v**
+
+The testbench verifies dot detection, dash detection, letter gaps, word gaps, and invalid button presses.
+
+![Part 1 Simulation 1](Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165029.png)
+
+![Part 1 Simulation 2](Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165041.png)
+
+Part 1 does not require FPGA implementation.
+
+---
+
+## Part 2 - Morse Decoder Application
+
+The Morse decoder is connected to a 5-bit shift register and a 3-bit counter. An XOR gate generates an enable signal whenever a dot or dash is detected.
+
+- A dot is stored as 0.
+- A dash is stored as 1.
+- The shift register stores the five most recent Morse code symbols.
+- The counter tracks how many symbols have been entered.
+- The counter automatically resets after reaching five symbols.
+
+### Block Diagram
+
+![Morse Decoder Application Diagram](Diagrams/lab10%20-%20decoder-application-diagram.png)
+
+### Simulation Results
+
+**Testbench: morse_decoder_app_tb.v**
+
+The testbench verifies the shift register, symbol counter, automatic counter reset, and manual reset functionality.
+
+![Part 2 Simulation 1](Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165407.png)
+
+![Part 2 Simulation 2](Simulation/Simulation_Lab%2010/Screenshot%202026-12-09%20165417.png)
+
+---
+
+## FPGA Implementation
+
+Part 2 was implemented on the Nexys A7-100T FPGA board. The center push button is used to enter Morse code symbols, while the down push button resets the system.
+
+### Board Controls
+
+| Component | Function |
+|---|---|
+| BTNC | Enter dots and dashes |
+| BTND | Reset the system |
+| AN0-AN4 | Display the 5-bit shift register |
+| AN5-AN6 | Unused |
+| AN7 | Display the symbol counter |
+| DP | Disabled |
+
+### Button Timing
+
+| Action | Result |
+|---|---|
+| Quickly tap BTNC | Dot (0) |
+| Hold BTNC for approximately 150-250 ms | Dash (1) |
+| Press BTND | Reset |
+
+### FPGA Testing
+
+| Input | Counter | Shift Register |
+|---|---|---|
+| Reset | 0 | 00000 |
+| Dot | 1 | 00000 |
+| Dash | 2 | 00001 |
+| Dash | 3 | 00011 |
+| Dot | 4 | 00110 |
+| Dash | 0 | 01101 |
+
+The counter automatically resets to zero after the fifth symbol while the shift register retains its contents.
+
+### FPGA Demonstration Video
+
+[Watch Lab 10 - Morse Decoder FPGA Demonstration](https://drive.google.com/file/d/1h73cTo2r2B8sbivu9WkVPW1CXURLJVPy/view?usp=drivesdk)
+
+---
+
+## Verilog Files
+
+| File | Description |
+|---|---|
+| morse_decoder.v | Morse code timing and detection logic |
+| morse_decoder_tb.v | Part 1 self-checking testbench |
+| morse_decoder_app.v | Shift register and counter implementation |
+| morse_decoder_app_tb.v | Part 2 self-checking testbench |
+| morse_decoder_top.v | FPGA top module and seven-segment display |
+| XDC Constraints | FPGA pin assignments |
+
+## Tools Used
 
 - Vivado 2022.2
 - Verilog HDL
 - Nexys A7-100T FPGA
+- Vivado Behavioral Simulation
 - GitHub
-
-## Design Modules
-
-| Module | Description |
-|---|---|
-| vending_machine.v | Controls the FSM, coin accumulation, dispensing, and change calculation. |
-| button_pulse.v | Debounces the push buttons and generates a single pulse per press. |
-| vending_display.v | Displays the total amount inserted and change due. |
-| vending_top.v | Connects all modules to the FPGA inputs and outputs. |
-
-## FPGA Button Controls
-
-| Button | Function |
-|---|---|
-| BTNL | Insert nickel (5 cents) |
-| BTNU | Insert dime (10 cents) |
-| BTNR | Insert quarter (25 cents) |
-| BTNC | Take item |
-| BTND | Reset vending machine |
-
-## LED Outputs
-
-| LED | Function |
-|---|---|
-| LED0 | Return 5 cents |
-| LED1 | Return 10 cents |
-| LED2 | Return 20 cents |
-| LED3 | Item dispensed |
-
-For 15 cents of change, LED0 and LED1 are activated together.
-
-## Seven-Segment Display
-
-The four rightmost digits display the total amount inserted and the change due.
-
-The first two digits represent the total amount inserted, while the last two digits represent the change.
-
-| Total Inserted | Change | Display |
-|---|---|---|
-| 0 cents | 0 cents | 0000 |
-| 5 cents | 0 cents | 0500 |
-| 10 cents | 0 cents | 1000 |
-| 25 cents | 0 cents | 2500 |
-| 30 cents | 5 cents | 3005 |
-| 35 cents | 10 cents | 3510 |
-| 40 cents | 15 cents | 4015 |
-| 45 cents | 20 cents | 4520 |
-
-## FSM State Diagram
-
-The FSM contains ten states representing the total amount inserted. Once the amount reaches or exceeds 25 cents, the machine dispenses the item and waits for the item_taken signal.
-
-![FSM State Diagram](Diagrams/lab9_state_diagram.png)
-
-## Block Diagram
-
-The block diagram shows how the button pulse generators, vending machine controller, seven-segment display, and FPGA outputs are connected.
-
-![Block Diagram](Diagrams/lab9_block_diagram.png)
-
-
-## Simulation Results
-
-Self-checking testbenches were used to verify each module and the complete vending machine design.
-
-### 1. Vending Machine FSM Testbench
-
-File: `vending_machine_tb.v`
-
-Verifies coin accumulation, item dispensing, change calculation, and item collection.
-
-![FSM Simulation 1](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153322.png)
-
-![FSM Simulation 2](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153334.png)
-
-### 2. Button Pulse Testbench
-
-File: `button_pulse_tb.v`
-
-Verifies button debouncing and single-pulse generation for each button press.
-
-![Button Simulation 1](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153731.png)
-
-![Button Simulation 2](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153743.png)
-
-### 3. Seven-Segment Display Testbench
-
-File: `vending_display_tb.v`
-
-Verifies decimal conversion, display multiplexing, and seven-segment output patterns.
-
-![Display Simulation 1](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154101.png)
-
-![Display Simulation 2](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154112.png)
-
-### 4. Integration Testbench
-
-File: `vending_top_tb.v`
-
-Verifies the integrated button inputs, vending machine FSM, change calculation, and LED outputs.
-
-![Integration Simulation 1](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154851.png)
-
-![Integration Simulation 2](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154903.png)
-
-
-## FPGA Demonstration
-
-The following video demonstrates the vending machine implemented on the Nexys A7-100T FPGA.
-
-[Watch Lab 9 FPGA Demonstration](https://drive.google.com/file/d/1K6d1KsV0jq1sNX8FowiTjGmj2YLknL1r/view?usp=drivesdk)
 
 ## Conclusion
 
-This lab demonstrated how a Finite State Machine can be used to control a vending machine. The design combines sequential logic, combinational logic, button debouncing, and seven-segment display multiplexing. Each module was tested individually before being integrated into the complete FPGA design. Through this lab, I gained a better understanding of FSMs and how multiple Verilog modules work together to implement a practical digital system.
+The Morse decoder was successfully designed, simulated, and implemented on the FPGA board. The system detects dots and dashes, stores the symbols in a shift register, and displays the number of entered symbols on the seven-segment display. This lab demonstrates the use of timers, counters, shift registers, XOR gates, and seven-segment displays in digital system design.

@@ -72,38 +72,51 @@ The block diagram shows how the button pulse generators, vending machine control
 
 ![Block Diagram](Diagrams/lab9_block_diagram.png)
 
+
 ## Simulation Results
 
-Self-checking testbenches were created to verify the functionality of each module and the integrated vending machine.
+Self-checking testbenches were used to verify each module and the complete vending machine design.
 
-### Vending Machine FSM Testbench
+### 1. Vending Machine FSM Testbench
 
-Verifies coin accumulation, dispensing, change calculation, and item collection.
+File: `vending_machine_tb.v`
 
-[![FSM Testbench](Screenshots/FSM_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153322.png)
-[![FSM Testbench](Screenshots/FSM_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153334.png) 
+Verifies coin accumulation, item dispensing, change calculation, and item collection.
 
+![FSM Simulation 1](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153322.png)
 
-### Button Pulse Testbench
+![FSM Simulation 2](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153334.png)
 
-Verifies button debouncing and single-pulse generation.
+### 2. Button Pulse Testbench
 
-[![Button Testbench](Screenshots/button_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153731.png)
-[![Button Testbench](Screenshots/button_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153743.png)
+File: `button_pulse_tb.v`
 
-### Seven-Segment Display Testbench
+Verifies button debouncing and single-pulse generation for each button press.
 
-Verifies decimal digit conversion, multiplexing, and seven-segment output patterns.
+![Button Simulation 1](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153731.png)
 
-[![Display Testbench](Screenshots/display_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154101.png)
-[![Display Testbench](Screenshots/display_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154112.png)
+![Button Simulation 2](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20153743.png)
 
-### Integration Testbench
+### 3. Seven-Segment Display Testbench
 
-Verifies the button inputs, FSM, change calculation, and LED outputs working together.
+File: `vending_display_tb.v`
 
-[![Integration Testbench](Screenshots/integration_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154851.png)
-[![Integration Testbench](Screenshots/integration_test.png)](https://github.com/jmasangkay/ECE3300-Lab9/blob/main/Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154903.png)]
+Verifies decimal conversion, display multiplexing, and seven-segment output patterns.
+
+![Display Simulation 1](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154101.png)
+
+![Display Simulation 2](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154112.png)
+
+### 4. Integration Testbench
+
+File: `vending_top_tb.v`
+
+Verifies the integrated button inputs, vending machine FSM, change calculation, and LED outputs.
+
+![Integration Simulation 1](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154851.png)
+
+![Integration Simulation 2](Screenshots/Simulation_Lab%209/Screenshot%202026-12-09%20154903.png)
+
 
 ## FPGA Demonstration
 
